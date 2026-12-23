@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#183c37;font:16px/1.5 system-ui,sans-serif}a,button{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}button{background:none;border:0;padding:0}a{text-underline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 2rem/1.09 Georgia,serif;letter-spacing:-.035em}h1{font-size:clamp(2.65rem,6vw,5.1rem)}h1 i{color:#ffd28f}small,.cap,dt{font:bold .73rem/1.5 system-ui;letter-spacing:.12em;text-transform:uppercase}.wrap{width:min(1060px,92%);margin:auto}header{background:#123f3c;color:#fff9e9;position:relative;overflow:hidden}header .wrap{padding:36px 0 42px;position:relative}header .cap{margin-bottom:22px;color:#c3dfd4}header p{margin-top:24px}header svg{position:absolute;height:100%;right:0;bottom:0;opacity:.93}nav{position:sticky;top:0;background:#fffdf6;box-shadow:0 2px 7px #14363012;z-index:3}nav div{display:flex}nav a{flex:1;text-decoration:none;text-align:center;font-weight:650;padding:13px 0;border-bottom:3px solid transparent}nav a[aria-current]{color:#a44525;border-color:#cc5c38;background:#fbefdf}nav span{font-size:.8rem;font-weight:450}main{padding:30px 0 70px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.map{display:block;width:100%;border-radius:16px;overflow:hidden;background:#e7ecd8;position:relative;cursor:zoom-in}.map svg,dialog svg{display:block;width:100%}.map:after{content:'⤢';position:absolute;right:8px;bottom:8px;background:#fffdf6;border-radius:50%;width:34px;height:34px;line-height:32px;font-size:23px;box-shadow:0 1px 4px #0002}.meta,footer{color:#50635d;font-size:.88rem;margin:12px 0}.cap{color:#aa492b}.days a{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;text-decoration:none;border-bottom:1px solid #cdd4c7;padding:15px 0}.days a:hover,h3 a:hover{color:#ac4522}.days b{display:block;font-size:1.04rem}.days em{font:italic 1.6rem Georgia;color:#b64a26}.days span{font-size:.9rem}.days strong{font-size:.86rem;white-space:nowrap}h2{margin:7px 0 14px}.btn{display:inline-block;background:#12534b;color:white;text-decoration:none;font-size:.9rem;font-weight:650;border-radius:24px;padding:12px 17px}.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:15px;font-size:.91rem}article{background:#fffef9;border:1px solid #dcded3;border-radius:20px;overflow:hidden;margin-bottom:20px}.pad{padding:19px}.pad p{margin-top:10px}.pad h3{font-size:1.72rem;margin-top:6px}article .map{border-radius:0}aside{position:sticky;top:88px}.event{display:grid;grid-template-columns:82px 1fr auto;gap:8px;align-items:baseline;border-bottom:1px solid #d6dacf;font-size:.92rem;padding:12px 0}.event time,.event span{font-size:.85rem;font-variant-numeric:tabular-nums}.event span{white-space:nowrap}.visit{color:#97431f;font-weight:700}.event a{text-decoration:underline dotted}article{scroll-margin-top:85px}.note{background:#f3e6ce;padding:14px;border-radius:10px;margin:15px 0;font-size:.94rem}.end{display:flex;justify-content:space-between;align-items:center;margin:18px 0}dialog{border:0;border-radius:15px;padding:0;width:min(880px,97vw);max-width:97vw;background:#fcfaf1;color:inherit}dialog::backdrop{background:#092522cf}dialog .end{padding:0 16px;margin:10px 0}dialog button{padding:10px;font-weight:bold}.scroll{max-height:74dvh;overflow:auto}.scroll svg{background:#e7ecd8}footer{padding:10px 0 22px}svg text{font-family:system-ui,sans-serif;fill:#183c37;font-size:14px;font-weight:650;paint-order:stroke;stroke:#faf8ea;stroke-width:4;stroke-linejoin:round}svg .water{fill:#2b6372;stroke:#b9dde1;font-style:italic;font-weight:500}
 @media(max-width:760px){.grid{grid-template-columns:100%;gap:18px}aside{position:static}header .wrap{padding:23px 0 26px}header svg{right:-76px;height:76%;opacity:.35}header p{font-size:.86rem;margin-top:15px}header .cap{margin-bottom:16px}nav span{display:block;font-size:.67rem}nav a{padding:7px 0;font-size:.92rem}main{padding-top:21px}.days a{padding:13px 0;gap:5px;grid-template-columns:32px 1fr auto}.days b{font-size:.94rem}.days span{font-size:.81rem}.event{grid-template-columns:68px 1fr auto;font-size:.89rem}.event span,.event time{font-size:.79rem}.pad{padding:16px}.overview .map{max-width:490px;margin:auto}h2{font-size:1.84rem}}
-</style></head>
+.photos{display:grid;grid-template-columns:1.8fr 1fr;gap:3px;background:#fffef9}.photos button{display:block;position:relative;min-width:0;cursor:zoom-in;height:clamp(165px,46vw,238px);background:#d3e2c6;overflow:hidden}.photos img,.days img{display:block;object-fit:cover;width:100%;height:100%}.photos button:after{content:'⤢';position:absolute;bottom:9px;right:9px;border-radius:50%;background:#123f3cbd;color:white;width:31px;font:21px/31px system-ui}.credit{font-size:.76rem;color:#49625d;line-height:1.6}.credit a{text-underline-offset:2px}.photos+.credit{padding:9px 18px 0}.days a{grid-template-columns:52px 33px 1fr auto}.days img{height:52px;border-radius:11px}.days span{min-width:0}.days strong{font-size:.8rem}#photo{width:min(850px,96vw)}#photo img{display:block;max-height:62dvh;width:100%;object-fit:contain;background:#102e2b}#photo .end{margin:4px 0}#photo .credit{padding:10px 15px}#photo h3{font-size:1.45rem;padding:12px 15px 0}.pad+.map{border-top:1px solid #dcded3}@media(max-width:550px){.days a{grid-template-columns:43px 28px 1fr auto}.days img{height:46px}.days em{font-size:1.27rem}.days strong{font-size:.74rem}.days b{font-size:.9rem}.days span{font-size:.78rem}}</style></head>
 <body><header><svg viewBox="0 0 500 300" aria-hidden="true">
 <defs><path id="bird" d="M0 0Q26 -2 45 15 Q64 -4 93 -4Q65 3 51 20L43 25Q26 7 0 0" fill="#123f3c"/></defs>
 <circle cx="310" cy="156" r="111" fill="#efaa68"/><path fill="#95b9a6" d="M0 238Q84 213 143 216T275 210T500 200V300H0Z"/><path fill="#45796e" d="M0 256L500 228V300H0Z"/><path fill="#164b46" d="M0 300Q60 261 200 268T500 243V300Z"/>
@@ -11,7 +11,7 @@
 <use href="#bird" transform="translate(200 100) rotate(-9) scale(1.45)"/><use href="#bird" transform="translate(319 141) scale(.82)"/><use href="#bird" transform="translate(275 166) scale(.56)"/><use href="#bird" transform="translate(338 80) scale(.55)"/>
 </svg><div class="wrap"><div class="cap">Field journal &nbsp; / &nbsp; December 26–31, 2026</div><h1>Winter on the<br><i>Atlantic Flyway</i></h1><p>Bedford to Raleigh and back &nbsp; · &nbsp; 6 days &nbsp; · &nbsp; 10 stops</p></div></header>
 <nav><div class="wrap" id="nav"></div></nav><main class="wrap" id="page"></main>
-<dialog id="zoom"><div class="end"><b id="title"></b><button id="size">Zoom +</button><button onclick="this.closest('dialog').close()">Close ×</button></div><div class="scroll"></div></dialog>
+<dialog id="photo" aria-label="Photo viewer"></dialog><dialog id="zoom"><div class="end"><b id="title"></b><button id="size">Zoom +</button><button onclick="this.closest('dialog').close()">Close ×</button></div><div class="scroll"></div></dialog>
 <script>
 const f='https://www.fws.gov/sites/default/files/documents/',w='https://www.fws.gov/locations/',g='https://www.google.com/maps/';
 const places=[
@@ -73,11 +73,53 @@ const sum=d=>duration(d[5].reduce((n,e)=>n+(drive(e)?e[0]:0),0))
 const clock=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' am':' pm')
 const url=s=>g+'search/?api=1&query='+encodeURIComponent(s)
 const ids=d=>d[5].map(e=>e[1]).filter(Number.isInteger)
+const photos=[["Waterfowl at Bombay Hook","Jamie Richie / USFWS","PD","9/99/Bombay_Hook_NWR_-_birds.jpg"],
+["Ponies grazing at Chincoteague","Matthew Binebrink","by-sa/4.0","4/49/Virginia_Chincoteague_Ponies.jpg"],
+["Eastern Shore of Virginia refuge","USFWS Northeast Region","by/2.0","5/5d/Eastern_Shore_of_Virginia_National_Wildlife_Refuge%2C_VA._Credit-_USFWS_%2811803670733%29.jpg"],
+["Merchants Millpond State Park","bobistraveling","by/2.0","7/7b/Merchants_Millpond_SP_NC_5581.jpg"],
+["Tundra swans at Pungo Lake","bobistraveling","by/2.0","5/59/Tundra_Swans_Pungo_Lake_Pocosin_Lakes_NWR_Creswell_NC_9055_%2823696565640%29.jpg"],
+["Japanese Garden at JC Raulston","Daderot","PD","3/31/Japanese_Garden_-_J._C._Raulston_Arboretum_-_DSC06270.JPG"],
+["Indoor bouldering in Seattle","John Kane","CC0","f/ff/Man_climbing_in_bouldering_gym.jpg"],
+["Memorial House at Popes Creek","James G. Howes","Attribution","e/ec/Geo_Washington_birthplace3.jpg"],
+["Potomac shore at Westmoreland","Wikipelli","by-sa/3.0","1/1b/WestmorelandStateParkBeach.jpg"],
+["Bald eagle over Conowingo","Russ Whitehurst","by/2.0","d/dc/Bald_eagle_on_wing_conowingo_%2828061801120%29.jpg"],
+["Sunrise over the salt marsh","Thomas","by-sa/2.0","7/78/Bombay_Hook_Wildlife_Preserve_saltmarsh_at_sunrise.jpg"],
+["Assateague Lighthouse","M.B.Ricewick","by-sa/4.0","d/d3/Assateague_Lighthouse%2C_Chincoteague_VA.jpg"],
+["Coastal gun at Fort John Custis","Acroterion","by-sa/4.0","f/fe/16_in_gun_Fort_John_Custis_VA1.jpg"],
+["Lassiter Trail at Merchants Millpond","ncwetlands.org","CC0","d/df/Scene_Lassiter_Trail_Merchants_Millpond_SP_ncwetlands_KG.jpg"],
+["Otters at Pungo Lake","bobistraveling","by/2.0","b/b9/Otters_Pungo_Lake_Pocosin_Lakes_NWR_Creswell_NC_9004_%2823909675061%29.jpg"],
+["The arboretum grounds","Daderot","PD","c/c5/J._C._Raulston_Arboretum_-_DSC06131.JPG"],
+["Indoor climbing holds","Clay Junell","by-sa/2.0","6/67/Indoor_Climbing_Holds.jpg"],
+["Popes Creek near the birthplace","National Park Service","PD","f/f0/Popes_creek.jpg"],
+["Fossil Beach after a storm","Mrs. Gemstone","by-sa/2.0","3/38/Westmoreland_State_Park_-_Fossil_Beach_%2829481666815%29.jpg"],
+["Juvenile bald eagle at Conowingo","michael_eitland","by/2.0","6/6b/Juvenile_Bald_Eagle%2C_Conowingo_Dam%2C_Susquehanna_River%2C_MD_2016-01-03.jpg"]]
+const root='https://upload.wikimedia.org/wikipedia/commons/'
+const original=k=>root+photos[k][3]
+const filename=k=>photos[k][3].split('/').pop()
+const thumb=(k,width)=>root+'thumb/'+photos[k][3]+'/'+width+'px-'+filename(k)
+function credit(k){
+const [caption,author,lic]=photos[k],src='https://commons.wikimedia.org/wiki/File:'+filename(k)
+const license=lic.startsWith('by')?'<a href="https://creativecommons.org/licenses/'+lic+'/">CC '+lic.replace('/',' ').toUpperCase()+'</a>':lic==='CC0'?'<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>':lic==='PD'?'Public domain':lic
+return '<a href="'+src+'" title="'+caption+'">'+author+'</a> · '+license
+}
+function photoImg(k,width=960){
+return '<img src="'+thumb(k,width)+'" alt="'+photos[k][0]+'" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=original('+k+')">'
+}
+function gallery(i,n){
+const order=(i===4&&n===4)||i===0?[i+10,i]:[i,i+10]
+return '<div class="photos">'+order.map((k,j)=>'<button aria-label="View '+photos[k][0]+'" onclick="viewPhoto('+k+')">'+photoImg(k,j?500:960)+'</button>').join('')+'</div><div class="credit">'+(i===6?'Activity examples from other locations. ':'')+'Photos · '+order.map(credit).join(' &nbsp; / &nbsp; ')+'</div>'
+}
+function viewPhoto(k){
+const viewer=document.getElementById('photo')
+viewer.innerHTML='<div class="end"><button onclick="viewPhoto('+(k+10)%20+')">↔ Other photo</button><button onclick="this.closest(\'dialog\').close()">Close ×</button></div>'+photoImg(k)+'<h3>'+photos[k][0]+'</h3><div class="credit">'+credit(k)+' · Wikimedia Commons · <a href="'+original(k)+'">Original ↗</a></div>'
+if(!viewer.open)viewer.showModal()
+viewer.querySelector('button').focus()
+}
 function card(i,n){
 let [name,loc,hours,notes,site,pdf]=places[i]
-return `<article id="spot${i}">${i===6?"":picture(i)}<div class="pad"><div class="cap">Stop ${String(i+1).padStart(2,'0')} · ${i===6?'Indoor climbing':'Trail sketch'}</div><h3>${name}</h3><div class="meta">${hours}</div><p>${notes}</p>
+return `<article id="spot${i}">${gallery(i,n)}<div class="pad"><div class="cap">Stop ${String(i+1).padStart(2,'0')} · ${i===6?'Indoor climbing':'Trail map below'}</div><h3>${name}</h3><div class="meta">${hours}</div><p>${notes}</p>
 <div class="links"><a class="btn" href="${url(loc)}">Directions ↗</a>${pdf?'<a href="'+pdf+'">Full map ↗</a>':''}<a href="${site}">Site info ↗</a></div>
-<details ${i===6?"open":""}><summary style="cursor:pointer;padding:13px 0 0">Explore street map</summary><iframe title="${name} area" loading="lazy" data-map="https://maps.google.com/maps?q=${encodeURIComponent(loc)}&amp;z=${i===4?13:16}&amp;output=embed" style="width:100%;height:340px;border:0;margin-top:10px" allowfullscreen></iframe></details></div></article>`
+<details ${i===6?"open":""}><summary style="cursor:pointer;padding:13px 0 0">Explore street map</summary><iframe title="${name} area" loading="lazy" data-map="https://maps.google.com/maps?q=${encodeURIComponent(loc)}&amp;z=${i===4?13:16}&amp;output=embed" style="width:100%;height:340px;border:0;margin-top:10px" allowfullscreen></iframe></details></div>${i===6?"":picture(i)}</article>`
 }
 const dayLink=n=>n?'#day'+n:'#route'
 function render(){
@@ -85,13 +127,13 @@ let n=Number(location.hash.match(/^#day([1-6])$/)?.[1]||0)
 document.getElementById('nav').innerHTML=['Map',...days.map((d,i)=>d[0])].map((v,i)=>`<a ${i===n?'aria-current="page"':''} href="${dayLink(i)}"><span>${v}</span> ${i?25+i:'All'}</a>`).join('')
 let body=''
 if(!n){
-body=`<div class="grid overview"><div>${picture()}<p class="meta">Route sketch · Tap to enlarge. Open a day for driving directions and local maps.</p></div><div class="days"><div class="cap">Five nights · Six days</div><h2>Along the coast, back inland</h2>${days.map((d,i)=>`<a href="#day${i+1}"><em>${26+i}</em><span><b>${d[1]}</b>${towns[i].split(',')[0]} → ${towns[i+1].split(',')[0]}</span><strong>${sum(d)} ›</strong></a>`).join('')}<div class="meta">Select a day for the schedule. Times show driving between stops.</div></div></div>`
+body=`<div class="grid overview"><div>${picture()}<p class="meta">Route sketch · Tap to enlarge. Open a day for driving directions and local maps.</p></div><div class="days"><div class="cap">Five nights · Six days</div><h2>Along the coast, back inland</h2>${days.map((d,i)=>`<a href="#day${i+1}">${photoImg([10,1,3,4,8,9][i],250)}<em>${26+i}</em><span><b>${d[1]}</b>${towns[i].split(',')[0]} → ${towns[i+1].split(',')[0]}</span><strong>${sum(d)} ›</strong></a>`).join('')}<div class="meta">Select a day for the schedule. Times show driving between stops.</div></div></div>`
 }else{
 let d=days[n-1],time=d[4],spots=ids(d),route=g+'dir/?api=1&travelmode=driving&origin='+encodeURIComponent(towns[n-1])+'&destination='+encodeURIComponent(towns[n])+'&waypoints='+encodeURIComponent(spots.map(i=>places[i][1]).join('|'))
 let rows=d[5].map(e=>{let [m,s]=e,v=Number.isInteger(s),row=`<div class="event ${v?'visit':''}"><time>${clock(time)}</time>${v?'<a href="#spot'+s+'" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">'+places[s][0]+' ↓</a>':'<div>'+s+'</div>'}<span>${duration(m)}</span></div>`;time+=m;return row}).join('')
 body=`<div class="grid"><aside><div class="cap">${d[0]} · Dec ${25+n} &nbsp; / &nbsp; Drive ${sum(d)}</div><h2>${d[1]}</h2><b>${towns[n-1]} → ${towns[n]}</b><div class="meta">${d[2]} · Dec 23 forecast</div><a class="btn" href="${route}">Drive day ${n} in Google Maps ↗</a><div class="note">${d[3]}</div>${rows}<div class="event"><time>${clock(time)}</time><b>${n===6?'Return to ':'Stay in '}${towns[n]}</b></div><p class="meta">Tap a stop to see its map. Orange dashes highlight walks. These diagrams simplify paths and distances. Follow official maps and posted signs for navigation.</p></aside><div>${spots.map(i=>card(i,n)).join('')}<div class="end"><a href="${dayLink(n-1)}">← ${n===1?'Map':'Day '+(n-1)}</a><a class="btn" href="${dayLink(n%6+1===1?0:n+1)}">${n===6?'Trip map':'Day '+(n+1)} →</a></div></div></div>`
 }
-document.getElementById('page').innerHTML=body+'<footer>All times Eastern · Driving estimates exclude traffic and wildlife drives. Check conditions before leaving. <a href="https://www.weather.gov/">Forecasts ↗</a> · <a href="https://perigeetides.com/tides/virginia/colonial-beach-va-8635150/2026">Tides ↗</a></footer>'
+document.getElementById('page').innerHTML=body+'<footer>Photos via Wikimedia Commons. Select a photo for the full frame and credits. Previews are cropped and seasons vary. All times Eastern · Driving estimates exclude traffic and wildlife drives. Check conditions before leaving. <a href="https://www.weather.gov/">Forecasts ↗</a> · <a href="https://perigeetides.com/tides/virginia/colonial-beach-va-8635150/2026">Tides ↗</a></footer>'
 document.querySelectorAll('details').forEach(el=>{el.ontoggle=()=>{let f=el.querySelector('iframe');if(el.open&&!f.src)f.src=f.dataset.map};el.ontoggle()})
 window.scrollTo(0,0)
 }
