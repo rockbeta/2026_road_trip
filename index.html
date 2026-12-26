@@ -58,7 +58,7 @@
 <button class="btn" id="retryMaps">Save missing maps</button>
 <div id="inventory"></div>
 <small>Before leaving, turn on airplane mode and reopen this page in the same browser. Storage can be cleared by the phone. Photos, live forecasts, official links and driving directions require internet. Carry the official park maps as backup.</small>
-<small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via Overpass. Downloads request fixed park areas only. Optional GPS stays on your device.</small>
+<small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via Overpass (Private.coffee and overpass-api.de). Downloads request fixed park areas only. Optional GPS stays on your device.</small>
 </details><main class="wrap" id="page"></main>
 <dialog id="photo" aria-label="Photo viewer"></dialog><dialog id="zoom"><div class="end"><b id="title"></b><button id="size">Zoom +</button><button onclick="this.closest('dialog').close()">Close ×</button></div><div class="scroll"></div></dialog>
 <dialog id="trailView" aria-label="Offline trail viewer">
@@ -521,7 +521,7 @@ function parse(json,i){
 }
 function describe(i){
  let p=maps[i].paths.some(a=>a[0]==='path')
- state[i]=(durable[i]?'Saved':'Session only')+(i===6?' · streets':p?'':' · roads only')
+ state[i]=(durable[i]?'Saved':'Session only')+(i===6?' · streets':p?(maps[i].basic?' · paths & roads':''):' · roads only')
 }
 async function save(i,pass){
  if(maps[i]&&durable[i])return
@@ -529,9 +529,12 @@ async function save(i,pass){
  try{
  let m=maps[i]
  if(!m){
- const resp=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query(i).replace('timeout:22','timeout:'+(22+pass))),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(27000)})
+ const service=pass===1?'overpass-api.de':'overpass.private.coffee'
+ const lite=query(i).replace(/relation\[natural=water\][^;]+;/,'')
+ const request=pass===0?query(i):pass===1?lite:lite.replace(/way\[natural[^;]*;way\[waterway\];/,'')
+ const resp=await fetch('https://'+service+'/api/interpreter?data='+encodeURIComponent(request),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(24000)})
  if(!resp.ok)throw Error(resp.status)
- m=parse(await resp.json(),i);maps[i]=m
+ m=parse(await resp.json(),i);m.basic=pass===2;maps[i]=m
  }
  if(storage){await storage.put(key(i),new Response(JSON.stringify(m),{headers:{'Content-Type':'application/json'}}));durable[i]=!!await storage.match(key(i))}
  }catch(err){state[i]='Not saved'}
