@@ -21,6 +21,29 @@
 .watch{background:#fff0da;color:#66330f}.wx{background:#e3f1f4;color:#153f50}
 .field .wx a{display:inline-block;padding:8px 0 3px;font-weight:600}
 .field small{display:block;margin-top:5px;font-size:.83rem}
+#offlineGuide{margin:16px auto 0;background:#123f3c;color:#fff9e8;padding:15px 18px;border-radius:16px;font-size:.95rem}
+#offlineGuide summary{font-weight:bold;cursor:pointer;line-height:1.6}
+#offlineGuide p,#offlineGuide small{display:block;margin:9px 0}
+#inventory{display:grid;gap:7px;margin:14px 0}
+#inventory button,.trailBtn,.mapctrl button,.mapctrl select{border-radius:10px;padding:10px 12px;font-weight:650;border:1px solid #92ae9e;min-height:44px}
+#inventory button{display:flex;justify-content:space-between;text-align:left;gap:10px;align-items:center}
+#inventory span{font-size:.8rem;white-space:nowrap;color:#ffe1a4}
+.trailBtn{display:block;background:#e4efdf;width:100%;text-align:left;margin:12px 0}
+.trailBtn small{display:block;font-weight:500}
+#trailView{width:min(100vw,940px);height:100dvh;max-height:100dvh;max-width:100%;padding:0;border:0;background:#fffdf5;color:#163e38}
+#trailView[open]{display:flex;flex-direction:column;overflow:hidden}
+#trailView .mapctrl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px}
+#trailView select{min-width:0;flex:1;background:white;color:inherit;font:inherit}
+#trailView button{font-size:15px}
+#atlas{display:block;touch-action:none;width:100%;height:0;flex:1;min-height:130px;background:#edf0df}
+#trailView .legend{padding:5px 12px;font-size:.8rem;line-height:1.45}
+#trailView .bottom{padding-bottom:max(10px,env(safe-area-inset-bottom));overflow:auto;max-height:42dvh}
+#fix{font-size:.87rem;padding:0 12px;font-weight:600}
+#trailView::backdrop{background:#0b2522df}
+#trailView [hidden]{display:none}
+#trailView .pathKey{border-bottom:3px dashed #ba4212}
+#trailView .roadKey{border-bottom:3px solid #857867}
+#trailView .waterKey{border-bottom:3px solid #4887a8}
 </style></head>
 <body><header><svg viewBox="0 0 500 300" aria-hidden="true">
 <defs><path id="bird" d="M0 0Q26 -2 45 15 Q64 -4 93 -4Q65 3 51 20L43 25Q26 7 0 0" fill="#123f3c"/></defs>
@@ -28,8 +51,23 @@
 <path stroke="#f4d59f" stroke-width="3" d="M245 225h111m-68 9h105m-125 10h60m-16 10h60"/>
 <use href="#bird" transform="translate(200 100) rotate(-9) scale(1.45)"/><use href="#bird" transform="translate(319 141) scale(.82)"/><use href="#bird" transform="translate(275 166) scale(.56)"/><use href="#bird" transform="translate(338 80) scale(.55)"/>
 </svg><div class="wrap"><div class="cap">Field journal &nbsp; / &nbsp; December 26–31, 2026</div><h1>Winter on the<br><i>Atlantic Flyway</i></h1><p>Bedford to Raleigh and back &nbsp; · &nbsp; 6 days &nbsp; · &nbsp; 11 stops</p></div></header>
-<nav><div class="wrap" id="nav"></div></nav><main class="wrap" id="page"></main>
+<nav><div class="wrap" id="nav"></div></nav><details id="offlineGuide" class="wrap">
+<summary>Offline maps · <span id="count" aria-live="polite">Checking this phone…</span></summary>
+<p id="savedGuide">Checking guide storage…</p>
+<p>Leave this page open on Wi-Fi while the maps save. Tap a stop to inspect it. Maps include locally mapped paths, roads and water, with street access only for the gym.</p>
+<button class="btn" id="retryMaps">Save missing maps</button>
+<div id="inventory"></div>
+<small>Before leaving, turn on airplane mode and reopen this page in the same browser. Storage can be cleared by the phone. Photos, live forecasts, official links and driving directions require internet. Carry the official park maps as backup.</small>
+<small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via Overpass. Downloads request fixed park areas only. Optional GPS stays on your device.</small>
+</details><main class="wrap" id="page"></main>
 <dialog id="photo" aria-label="Photo viewer"></dialog><dialog id="zoom"><div class="end"><b id="title"></b><button id="size">Zoom +</button><button onclick="this.closest('dialog').close()">Close ×</button></div><div class="scroll"></div></dialog>
+<dialog id="trailView" aria-label="Offline trail viewer">
+<div class="mapctrl"><select id="atlasPlace" aria-label="Map area"></select><button id="closeMap">Close ×</button></div>
+<canvas id="atlas" aria-label="North-up map. Drag to pan or pinch to zoom."></canvas>
+<div class="bottom"><div class="legend"><b class="pathKey">Path</b>　<b class="roadKey">Road</b>　<b class="waterKey">Water</b> · North up · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+<div class="mapctrl"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="locate">My GPS</button><button id="again" hidden>Retry</button></div>
+<div id="fix" role="status"></div><div class="legend" id="mapInfo"></div>
+<div class="legend">Paths may be missing, restricted or closed. Follow signs. The blue dot shows a GPS fix, not a route.</div></div></dialog>
 <script>
 const f='https://www.fws.gov/sites/default/files/documents/',w='https://www.fws.gov/locations/',g='https://www.google.com/maps/';
 const places=[
@@ -85,7 +123,7 @@ svg='<path fill="#d3e2c6" d="M0 23Q81 69 118 14T255 33T400 30V0H0Z M0 160Q89 169
 let title=overview?'Trip overview':places[i][0]
 return '<button class="map" aria-label="Enlarge '+title+'" onclick="enlarge(this)"><svg role="img" aria-label="'+title+'" viewBox="0 0 400 '+(overview?490:250)+'">'+svg+'</svg></button>'
 }
-function enlarge(el){let modal=document.querySelector('dialog'),box=modal.querySelector('.scroll'),size=modal.querySelector('#size')
+function enlarge(el){let modal=document.getElementById('zoom'),box=modal.querySelector('.scroll'),size=modal.querySelector('#size')
 box.innerHTML=el.innerHTML;document.getElementById('title').textContent=el.firstChild.getAttribute('aria-label');size.textContent='Zoom +';size.onclick=()=>{let s=box.firstChild.style;s.width=s.width?'':'185%';size.textContent=s.width?'Fit':'Zoom +'};modal.showModal();box.scrollTo(0,0)}
 const drive=([m,s,b])=>typeof s==='string'&&!b
 const duration=m=>[Math.floor(m/60)?Math.floor(m/60)+'h':'',m%60?m%60+'m':''].join(' ').trim()
@@ -413,7 +451,7 @@ function fieldGuide(i,n){
 }
 function card(i,n){
 let [name,loc,hours,notes,site,pdf]=places[i]
-return `<article id="spot${i}">${gallery(i,n)}<div class="pad"><div class="cap">Stop ${String(i===10?3:i<2?i+1:i+2).padStart(2,'0')} · ${i===6?'Indoor climbing':'Trail map below'}</div><h3>${name}</h3><div class="meta">${hours}</div><p>${notes}</p>${fieldGuide(i,n)}
+return `<article id="spot${i}">${gallery(i,n)}<div class="pad"><div class="cap">Stop ${String(i===10?3:i<2?i+1:i+2).padStart(2,'0')} · ${i===6?'Indoor climbing':'Trail map below'}</div><h3>${name}</h3><div class="meta">${hours}</div><button class="trailBtn" data-atlas="${i}">${i===6?"Street map":"Trail map"} · Open &amp; zoom ↗<small data-state="${i}">Checking…</small></button><p>${notes}</p>${fieldGuide(i,n)}
 <div class="links"><a class="btn" href="${url(loc)}">Directions ↗</a>${pdf?'<a href="'+pdf+'">Full map ↗</a>':''}<a href="${site}">Site info ↗</a></div>
 <details ${i===6?"open":""}><summary style="cursor:pointer;padding:13px 0 0">Explore street map</summary><iframe title="${name} area" loading="lazy" data-map="https://maps.google.com/maps?q=${encodeURIComponent(loc)}&amp;z=${i===4?13:16}&amp;output=embed" style="width:100%;height:340px;border:0;margin-top:10px" allowfullscreen></iframe></details>${i===8?fossilTips:''}</div>${i===6?"":picture(i)}</article>`
 }
@@ -436,7 +474,189 @@ document.querySelectorAll('[data-gear]').forEach(input=>{
   input.onchange=()=>{try{if(input.checked)localStorage.setItem(key,'1');else localStorage.removeItem(key)}catch{}}
 })
 document.querySelectorAll('details').forEach(el=>{el.ontoggle=()=>{let f=el.querySelector('iframe');if(el.open&&!f.src)f.src=f.dataset.map};el.ontoggle()})
-window.scrollTo(0,0)
+window.updateTrailLabels?.();window.scrollTo(0,0)
 }
 window.onhashchange=render;render()
+;
+(()=>{
+const $=id=>document.getElementById(id),order=[0,1,10,2,3,4,5,6,7,8,9]
+const boxes=[
+[39.210,-75.504,39.302,-75.416],[37.879,-75.389,37.96,-75.308],[37.113,-75.991,37.153,-75.939],
+[36.412,-76.732,36.478,-76.637],[35.656,-76.618,35.81,-76.416],[35.789,-78.704,35.799,-78.692],
+[35.792,-78.637,35.824,-78.598],[38.165,-76.952,38.217,-76.897],[38.138,-76.893,38.18,-76.832],[39.623,-76.196,39.672,-76.131],[37.141,-76.001,37.187,-75.956]]
+const db='flyway-trails-1',maps=[],state=places.map(()=> 'Waiting'),durable=[],dlg=$('trailView'),cv=$('atlas'),ctx=cv.getContext('2d')
+let guide=false,storage,session=0,current=0,busy=false,queue=[],w,h,s,x,y,base,fix,watch=null,follow=false
+const key=i=>new URL('./trail-'+i+'.json',location.href).href
+function status(){
+ const saved=durable.filter(Boolean).length
+ $('count').textContent=saved+' / 11 saved'+(busy?' · downloading…':saved<11?' · check missing':'')+(guide?'':' · guide pending')
+ $('savedGuide').textContent=guide?'Guide saved on this device.':'Guide not confirmed offline. Use a normal browser tab with storage enabled.'
+ order.forEach(i=>{document.querySelectorAll('[data-state="'+i+'"]').forEach(el=>el.textContent=state[i])})
+ $('retryMaps').disabled=busy
+ $('retryMaps').textContent=busy?'Saving maps…':saved===11?'Check saved maps':'Save missing maps'
+ if(dlg.open){$('again').hidden=!!maps[current]||state[current]==='Loading…';$('mapInfo').textContent=state[current]+(maps[current]?' · '+maps[current].date+' · Drag or pinch to explore.':' · Connect to save this map. The route sketch is only a diagram.')}
+}
+window.updateTrailLabels=status
+function query(i){
+ let b=boxes[i].join(',')
+ return '[out:json][timeout:22][bbox:'+b+'];(way[highway][highway!~"motorway|construction|proposed"];way[natural~"^(water|coastline|wetland|beach)$"];way[waterway];way[amenity=parking];node[tourism~"information|viewpoint|museum"];node[amenity~"parking|toilets|shelter"];node[highway=trailhead];way[tourism=information];way[man_made=pier];);out tags geom('+b+');'
+}
+const walk=/^(path|footway|cycleway|steps|bridleway|pedestrian|track)$/
+function parse(json,i){
+ if(json.remark||!json.elements?.length)throw Error('No map')
+ let paths=[],labels=[]
+ for(let e of json.elements){
+  let t=e.tags||{},name=t.name||t.ref||''
+  if(e.type==='node'){if(Number.isFinite(e.lat))labels.push([e.lon,e.lat,name||({parking:'Parking',toilets:'Toilets',shelter:'Shelter'})[t.amenity]||t.highway||t.tourism]);continue}
+  let k=t.highway?(walk.test(t.highway)?'path':'road'):t.natural==='wetland'?'marsh':t.natural==='beach'?'sand':t.amenity?'lot':t.man_made||t.tourism?'road':'water'
+  if(t.access==='private'||t.access==='no'||t.foot==='no')k='restricted'
+  let seg=[]
+  function flush(){if(seg.length>=2)paths.push([k,name,seg]);seg=[]}
+  for(let p of e.geometry||[]){if(p)seg.push([+p.lon.toFixed(6),+p.lat.toFixed(6)]);else flush()}
+  flush()
+ }
+ if(!paths.some(a=>a[0]==='road'||a[0]==='path'))throw Error('Empty')
+ return {paths,labels,date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+}
+function describe(i){
+ let p=maps[i].paths.some(a=>a[0]==='path')
+ state[i]=(durable[i]?'Saved':'Session only')+(i===6?' · streets':p?'':' · roads only')
+}
+async function save(i){
+ if(maps[i]&&durable[i])return
+ state[i]='Loading…';status()
+ try{
+ let m=maps[i]
+ if(!m){
+ const resp=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query(i)),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(27000)})
+ if(!resp.ok)throw Error(resp.status)
+ m=parse(await resp.json(),i);maps[i]=m
+ }
+ if(storage){await storage.put(key(i),new Response(JSON.stringify(m),{headers:{'Content-Type':'application/json'}}));durable[i]=!!await storage.match(key(i))}
+ }catch(err){state[i]='Not saved'}
+ if(maps[i])describe(i)
+ status();if(dlg.open&&current===i)draw()
+}
+async function run(ids){
+ for(let i of ids)if(!durable[i]&&!queue.includes(i)&&state[i]!=='Loading…')queue.push(i)
+ if(busy)return
+ busy=true;status()
+ while(queue.length){let i=queue.shift();if(!navigator.onLine){state[i]='Offline';continue}await save(i);if(queue.length)await new Promise(r=>setTimeout(r,1100))}
+ busy=false;status()
+}
+async function shell(){
+ try{
+ await navigator.serviceWorker.register('./offline.js')
+ let reg=await navigator.serviceWorker.ready,channel=new MessageChannel()
+ channel.port1.onmessage=e=>{guide=e.data;status()}
+ reg.active.postMessage('saveGuide',[channel.port2])
+ }catch(e){guide=false;status()}
+}
+async function boot(){
+ $('inventory').innerHTML=order.map(i=>'<button data-atlas="'+i+'">'+places[i][0]+'<span data-state="'+i+'"></span></button>').join('')
+ $('atlasPlace').innerHTML=order.map(i=>'<option value="'+i+'">'+places[i][0]+'</option>').join('')
+ shell()
+ try{storage=await caches.open(db);await Promise.all(order.map(async i=>{let r=await storage.match(key(i));if(r){maps[i]=await r.json();durable[i]=true;describe(i)}}))}catch{}
+ let d=days[Number(location.hash.slice(4))-1]
+ run([...new Set([...(d?ids(d):[]),...order])])
+}
+$('retryMaps').onclick=()=>{shell();run(order)}
+$('again').onclick=()=>run([current])
+addEventListener('online',()=>{shell();run(order)})
+const scaleX=()=>111320*Math.cos((boxes[current][0]+boxes[current][2])*Math.PI/360)
+function pt(lon,lat){return [w/2+(lon-x)*scaleX()*s,h/2+(y-lat)*111320*s]}
+function reset(){
+ let [a,b,c,d]=boxes[current]
+ x=(b+d)/2;y=(a+c)/2;base=.94*Math.min(w/((d-b)*scaleX()),h/((c-a)*111320));s=base;follow=false;draw()
+}
+function size(){
+ w=cv.clientWidth;h=cv.clientHeight
+ let r=Math.min(2,devicePixelRatio||1)
+ cv.width=w*r;cv.height=h*r;ctx.setTransform(r,0,0,r,0,0);reset()
+}
+function draw(){
+ if(!dlg.open||!w)return
+ let m=maps[current],c=ctx;c.fillStyle='#e2e1d6';c.fillRect(0,0,w,h)
+ c.fillStyle='#183c37';c.font='bold 14px system-ui';c.textAlign='center'
+ if(!m){c.fillText(state[current],w/2,h/2);return}
+ let [a,b,d,e]=boxes[current],[l,t]=pt(b,d),[r,u]=pt(e,a)
+ c.save();c.beginPath();c.rect(l,t,r-l,u-t);c.clip();c.fillStyle='#f5f4e8';c.fillRect(0,0,w,h)
+ let items=[],labels=[]
+ for(let [kind,name,g] of m.paths){
+ let line=new Path2D(),best=0,pos
+ for(let j=0;j<g.length;j++){
+ let p=pt(...g[j]);if(j)line.lineTo(...p);else line.moveTo(...p)
+ if(name&&p[0]>40&&p[0]<w-40&&p[1]>22&&p[1]<h-28){let dist=Math.min(p[0],w-p[0],p[1],h-p[1]);if(dist>best){best=dist;pos=p}}
+ }
+ let closed=g.length>3&&g[0][0]===g.at(-1)[0]&&g[0][1]===g.at(-1)[1]
+ items.push({kind,line,closed})
+ if(pos)labels.push([kind==='path'?1:kind==='water'?2:3,name,...pos])
+ }
+ for(let [k,color,weight,dash] of [['marsh','#b5cfb3',1],['sand','#edcf88',1],['water','#7fb6cf',1.6],['lot','#ccc8b8',1],['restricted','#aaa89c',1,[2,4]],['road','#938678',3.3],['road','#fff',1.5],['path','#fff',4],['path','#b43810',2.2,[6,3]]]){
+ c.strokeStyle=color;c.lineWidth=weight;c.setLineDash(dash||[])
+ for(let f of items)if(f.kind===k){if(f.closed&&['water','marsh','sand','lot'].includes(k)){c.fillStyle=color;c.fill(f.line)}c.stroke(f.line)}
+ }
+ c.setLineDash([])
+ for(let [lon,lat,name] of m.labels){let [px,py]=pt(lon,lat);if(px<0||py<0||px>w||py>h)continue
+ c.fillStyle='#155f52';c.beginPath();c.arc(px,py,3.5,0,Math.PI*2);c.fill()
+ labels.push([/visitor|trailhead/i.test(name)?0:2,name,px,py-12])}
+ let taken=[],used=new Set();c.font='600 12px system-ui';c.lineWidth=3;c.lineJoin='round'
+ for(let [rank,name,px,py] of labels.sort((a,b)=>a[0]-b[0])){
+ if(!name||used.has(name)||py<16||py>h-32)continue
+ let z=Math.min(c.measureText(name).width,210)/2+5;px=Math.min(w-z,Math.max(z,px))
+ if(taken.some(([tx,ty,tz])=>Math.abs(px-tx)<z+tz&&Math.abs(py-ty)<19))continue
+ used.add(name);taken.push([px,py,z]);c.strokeStyle='#fffdf6';c.fillStyle=rank===1?'#902c09':'#153e36';c.strokeText(name,px,py,210);c.fillText(name,px,py,210)
+ }
+ if(fix&&inside(fix)){let [fx,fy]=pt(fix.longitude,fix.latitude);c.fillStyle='rgba(12,116,220,.18)';c.beginPath();c.arc(fx,fy,fix.accuracy*s,0,Math.PI*2);c.fill();c.fillStyle='#086fea';c.strokeStyle='white';c.lineWidth=3;c.beginPath();c.arc(fx,fy,8,0,Math.PI*2);c.fill();c.stroke()}
+ c.restore();c.fillStyle='#153e36';c.font='bold 13px system-ui';c.fillText('↑ N',w-26,22)
+ let meters=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000].filter(v=>v*s<100).pop()||1
+ c.fillStyle='#fffef0';c.fillRect(6,h-35,118,32);c.fillStyle='#123f3c';c.fillRect(14,h-12,meters*s,3);c.fillText(meters>=1000?meters/1000+' km':meters+' m',62,h-17)
+}
+const pts=new Map()
+function zoom(f,cx=w/2,cy=h/2){
+ let ns=Math.min(base*160,Math.max(base,s*f))
+ x+=(cx-w/2)*(1/s-1/ns)/scaleX();y-=(cy-h/2)*(1/s-1/ns)/111320;s=ns;bound()
+}
+function bound(){let [a,b,c,d]=boxes[current];x=Math.min(d,Math.max(b,x));y=Math.min(c,Math.max(a,y));draw()}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY])}
+cv.onpointermove=e=>{
+ const old=pts.get(e.pointerId);if(!old)return
+ follow=false;let X=e.offsetX,Y=e.offsetY
+ if(pts.size===1){x-=(X-old[0])/s/scaleX();y+=(Y-old[1])/s/111320;bound()}
+ else if(pts.size===2){let [a,b]=[...pts.values()].find(p=>p!==old);zoom(Math.hypot(X-a,Y-b)/Math.max(1,Math.hypot(old[0]-a,old[1]-b)),(X+a)/2,(Y+b)/2)}
+ pts.set(e.pointerId,[X,Y])
+}
+cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=e=>pts.delete(e.pointerId)
+cv.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.3:1/1.3,e.offsetX,e.offsetY)}
+$('plus').onclick=()=>zoom(1.7);$('minus').onclick=()=>zoom(1/1.7);$('fit').onclick=reset
+function inside(p){let [a,b,c,d]=boxes[current];return p.latitude>=a&&p.latitude<=c&&p.longitude>=b&&p.longitude<=d}
+function stop(){
+ if(watch!==null)navigator.geolocation.clearWatch(watch)
+ watch=null;session++;fix=null;follow=false;$('locate').textContent='My GPS';$('fix').textContent='';draw()
+}
+$('locate').onclick=()=>{
+ if(watch!==null){stop();return}
+ if(!navigator.geolocation||!maps[current]){$('fix').textContent='GPS needs a loaded map and browser location support.';return}
+ let token=++session;follow=true;$('locate').textContent='Stop GPS';$('fix').textContent='Waiting for location…'
+ watch=navigator.geolocation.watchPosition(p=>{
+ if(token!==session)return
+ fix=p.coords
+ if(inside(fix)&&follow){x=fix.longitude;y=fix.latitude;s=Math.min(base*160,Math.max(s,w/800))}
+ $('fix').textContent=(inside(fix)?'GPS ±'+Math.round(fix.accuracy)+' m':'Outside this map area')+' · '+new Date(p.timestamp).toLocaleTimeString()
+ draw()
+ },()=>{if(token===session){stop();$('fix').textContent='No GPS fix. Check permission or try outdoors.'}},{enableHighAccuracy:true,maximumAge:0,timeout:25000})
+}
+dlg.onclose=()=>{stop();pts.clear()}
+$('closeMap').onclick=()=>dlg.close()
+function show(i){
+ stop();current=i;$('atlasPlace').value=i
+ if(!dlg.open)dlg.showModal()
+ size();status()
+ if(!maps[i]&&state[i]!=='Loading…'){queue=queue.filter(k=>k!==i);queue.unshift(i);run([])}
+}
+$('atlasPlace').onchange=e=>show(+e.target.value)
+document.addEventListener('click',e=>{let b=e.target.closest('[data-atlas]');if(b)show(+b.dataset.atlas)})
+new ResizeObserver(()=>{if(dlg.open&&(cv.clientWidth!==w||cv.clientHeight!==h))size()}).observe(cv)
+boot()
+})()
 </script></body></html>
