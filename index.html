@@ -54,7 +54,7 @@
 <nav><div class="wrap" id="nav"></div></nav><details id="offlineGuide" class="wrap">
 <summary>Offline maps · <span id="count" aria-live="polite">Checking this phone…</span></summary>
 <p id="savedGuide">Checking guide storage…</p>
-<p>Leave this page open on Wi-Fi while the maps save. Tap a stop to inspect it. Maps include locally mapped paths, roads and water, with street access only for the gym.</p>
+<p>Leave this page open on Wi-Fi while the maps save. Failed requests retry twice. Tap a stop to inspect it. Maps include locally mapped paths, roads and water, with street access only for the gym.</p>
 <button class="btn" id="retryMaps">Save missing maps</button>
 <div id="inventory"></div>
 <small>Before leaving, turn on airplane mode and reopen this page in the same browser. Storage can be cleared by the phone. Photos, live forecasts, official links and driving directions require internet. Carry the official park maps as backup.</small>
@@ -64,10 +64,10 @@
 <dialog id="trailView" aria-label="Offline trail viewer">
 <div class="mapctrl"><select id="atlasPlace" aria-label="Map area"></select><button id="closeMap">Close ×</button></div>
 <canvas id="atlas" aria-label="North-up map. Drag to pan or pinch to zoom."></canvas>
-<div class="bottom"><div class="legend"><b class="pathKey">Path</b>　<b class="roadKey">Road</b>　<b class="waterKey">Water</b> · North up · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+<div class="bottom"><div class="legend"><b class="pathKey">Path</b>　<b class="roadKey">Road</b>　<span style="border-bottom:2px dashed #90693b">Track</span>　<b class="waterKey">Water</b> · North up · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
 <div class="mapctrl"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="locate">My GPS</button><button id="again" hidden>Retry</button></div>
 <div id="fix" role="status"></div><div class="legend" id="mapInfo"></div>
-<div class="legend">Paths may be missing, restricted or closed. Follow signs. The blue dot shows a GPS fix, not a route.</div></div></dialog>
+<div class="legend">Gray dashes indicate restricted access. Paths may be missing or closed. Follow signs. The blue dot shows a GPS fix, not a route.</div></div></dialog>
 <script>
 const f='https://www.fws.gov/sites/default/files/documents/',w='https://www.fws.gov/locations/',g='https://www.google.com/maps/';
 const places=[
@@ -473,7 +473,7 @@ document.querySelectorAll('[data-gear]').forEach(input=>{
   try{input.checked=localStorage.getItem(key)==='1'}catch{}
   input.onchange=()=>{try{if(input.checked)localStorage.setItem(key,'1');else localStorage.removeItem(key)}catch{}}
 })
-document.querySelectorAll('details').forEach(el=>{el.ontoggle=()=>{let f=el.querySelector('iframe');if(el.open&&!f.src)f.src=f.dataset.map};el.ontoggle()})
+document.querySelectorAll('article details').forEach(el=>{el.ontoggle=()=>{let f=el.querySelector('iframe');if(f&&el.open&&!f.src)f.src=f.dataset.map};el.ontoggle()})
 window.updateTrailLabels?.();window.scrollTo(0,0)
 }
 window.onhashchange=render;render()
@@ -484,7 +484,7 @@ const boxes=[
 [39.210,-75.504,39.302,-75.416],[37.879,-75.389,37.96,-75.308],[37.113,-75.991,37.153,-75.939],
 [36.412,-76.732,36.478,-76.637],[35.656,-76.618,35.81,-76.416],[35.789,-78.704,35.799,-78.692],
 [35.792,-78.637,35.824,-78.598],[38.165,-76.952,38.217,-76.897],[38.138,-76.893,38.18,-76.832],[39.623,-76.196,39.672,-76.131],[37.141,-76.001,37.187,-75.956]]
-const db='flyway-trails-1',maps=[],state=places.map(()=> 'Waiting'),durable=[],dlg=$('trailView'),cv=$('atlas'),ctx=cv.getContext('2d')
+const db='flyway-trails-2',maps=[],state=places.map(()=> 'Waiting'),durable=[],dlg=$('trailView'),cv=$('atlas'),ctx=cv.getContext('2d')
 let guide=false,storage,session=0,current=0,busy=false,queue=[],w,h,s,x,y,base,fix,watch=null,follow=false
 const key=i=>new URL('./trail-'+i+'.json',location.href).href
 function status(){
@@ -493,22 +493,23 @@ function status(){
  $('savedGuide').textContent=guide?'Guide saved on this device.':'Guide not confirmed offline. Use a normal browser tab with storage enabled.'
  order.forEach(i=>{document.querySelectorAll('[data-state="'+i+'"]').forEach(el=>el.textContent=state[i])})
  $('retryMaps').disabled=busy
- $('retryMaps').textContent=busy?'Saving maps…':saved===11?'Check saved maps':'Save missing maps'
+ $('retryMaps').textContent=busy?'Saving maps…':saved===11?'Verify saved maps':'Save missing maps'
  if(dlg.open){$('again').hidden=!!maps[current]||state[current]==='Loading…';$('mapInfo').textContent=state[current]+(maps[current]?' · '+maps[current].date+' · Drag or pinch to explore.':' · Connect to save this map. The route sketch is only a diagram.')}
 }
 window.updateTrailLabels=status
 function query(i){
  let b=boxes[i].join(',')
- return '[out:json][timeout:22][bbox:'+b+'];(way[highway][highway!~"motorway|construction|proposed"];way[natural~"^(water|coastline|wetland|beach)$"];way[waterway];way[amenity=parking];node[tourism~"information|viewpoint|museum"];node[amenity~"parking|toilets|shelter"];node[highway=trailhead];way[tourism=information];way[man_made=pier];);out tags geom('+b+');'
+ return '[out:json][timeout:22][bbox:'+b+'];(way[highway][highway!~"motorway|construction|proposed"];way[natural~"^(water|coastline|wetland|beach)$"];way[waterway];way[amenity=parking];node[tourism~"information|viewpoint|museum"];node[amenity~"parking|toilets|shelter"];node[highway=trailhead];way[tourism=information];way[man_made=pier];relation[natural=water][water~"^(lake|pond|reservoir)$"];);out tags geom('+b+');'
 }
-const walk=/^(path|footway|cycleway|steps|bridleway|pedestrian|track)$/
+const walk=/^(path|footway|cycleway|steps|bridleway|pedestrian)$/
 function parse(json,i){
  if(json.remark||!json.elements?.length)throw Error('No map')
  let paths=[],labels=[]
- for(let e of json.elements){
+ for(let e of json.elements.flatMap(e=>e.type==='relation'?(e.members||[]).filter(a=>a.role==='outer'&&a.geometry).map(a=>({...a,tags:e.tags})): [e])){
   let t=e.tags||{},name=t.name||t.ref||''
   if(e.type==='node'){if(Number.isFinite(e.lat))labels.push([e.lon,e.lat,name||({parking:'Parking',toilets:'Toilets',shelter:'Shelter'})[t.amenity]||t.highway||t.tourism]);continue}
   let k=t.highway?(walk.test(t.highway)?'path':'road'):t.natural==='wetland'?'marsh':t.natural==='beach'?'sand':t.amenity?'lot':t.man_made||t.tourism?'road':'water'
+  if(t.highway==='track')k='track'
   if(t.access==='private'||t.access==='no'||t.foot==='no')k='restricted'
   let seg=[]
   function flush(){if(seg.length>=2)paths.push([k,name,seg]);seg=[]}
@@ -522,13 +523,13 @@ function describe(i){
  let p=maps[i].paths.some(a=>a[0]==='path')
  state[i]=(durable[i]?'Saved':'Session only')+(i===6?' · streets':p?'':' · roads only')
 }
-async function save(i){
+async function save(i,pass){
  if(maps[i]&&durable[i])return
  state[i]='Loading…';status()
  try{
  let m=maps[i]
  if(!m){
- const resp=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query(i)),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(27000)})
+ const resp=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query(i).replace('timeout:22','timeout:'+(22+pass))),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(27000)})
  if(!resp.ok)throw Error(resp.status)
  m=parse(await resp.json(),i);maps[i]=m
  }
@@ -541,7 +542,17 @@ async function run(ids){
  for(let i of ids)if(!durable[i]&&!queue.includes(i)&&state[i]!=='Loading…')queue.push(i)
  if(busy)return
  busy=true;status()
- while(queue.length){let i=queue.shift();if(!navigator.onLine){state[i]='Offline';continue}await save(i);if(queue.length)await new Promise(r=>setTimeout(r,1100))}
+ for(let pass=0;pass<3&&queue.length;pass++){
+ let pending=[]
+ while(queue.length){
+  let i=queue.shift()
+  if(!navigator.onLine){state[i]='Offline';continue}
+  await save(i,pass)
+  if(!maps[i]&&pass<2){pending.push(i);state[i]='Retry pending';status()}
+  if(queue.length)await new Promise(r=>setTimeout(r,1550))
+ }
+ if(pending.length){await new Promise(r=>setTimeout(r,4500*(pass+1)));queue.push(...pending.filter(i=>!maps[i]&&!queue.includes(i)))}
+}
  busy=false;status()
 }
 async function shell(){
@@ -557,10 +568,11 @@ async function boot(){
  $('atlasPlace').innerHTML=order.map(i=>'<option value="'+i+'">'+places[i][0]+'</option>').join('')
  shell()
  try{storage=await caches.open(db);await Promise.all(order.map(async i=>{let r=await storage.match(key(i));if(r){maps[i]=await r.json();durable[i]=true;describe(i)}}))}catch{}
+ if(dlg.open)draw()
  let d=days[Number(location.hash.slice(4))-1]
  run([...new Set([...(d?ids(d):[]),...order])])
 }
-$('retryMaps').onclick=()=>{shell();run(order)}
+$('retryMaps').onclick=()=>{if(durable.filter(Boolean).length===11)location.reload();else{shell();run(order)}}
 $('again').onclick=()=>run([current])
 addEventListener('online',()=>{shell();run(order)})
 const scaleX=()=>111320*Math.cos((boxes[current][0]+boxes[current][2])*Math.PI/360)
@@ -592,7 +604,7 @@ function draw(){
  items.push({kind,line,closed})
  if(pos)labels.push([kind==='path'?1:kind==='water'?2:3,name,...pos])
  }
- for(let [k,color,weight,dash] of [['marsh','#b5cfb3',1],['sand','#edcf88',1],['water','#7fb6cf',1.6],['lot','#ccc8b8',1],['restricted','#aaa89c',1,[2,4]],['road','#938678',3.3],['road','#fff',1.5],['path','#fff',4],['path','#b43810',2.2,[6,3]]]){
+ for(let [k,color,weight,dash] of [['marsh','#b5cfb3',1],['sand','#edcf88',1],['water','#7fb6cf',1.6],['lot','#ccc8b8',1],['restricted','#aaa89c',1,[2,4]],['track','#90693b',1.75,[8,4]],['road','#938678',3.3],['road','#fff',1.5],['path','#fff',4],['path','#b43810',2.2,[6,3]]]){
  c.strokeStyle=color;c.lineWidth=weight;c.setLineDash(dash||[])
  for(let f of items)if(f.kind===k){if(f.closed&&['water','marsh','sand','lot'].includes(k)){c.fillStyle=color;c.fill(f.line)}c.stroke(f.line)}
  }
@@ -603,7 +615,7 @@ function draw(){
  let taken=[],used=new Set();c.font='600 12px system-ui';c.lineWidth=3;c.lineJoin='round'
  for(let [rank,name,px,py] of labels.sort((a,b)=>a[0]-b[0])){
  if(!name||used.has(name)||py<16||py>h-32)continue
- let z=Math.min(c.measureText(name).width,210)/2+5;px=Math.min(w-z,Math.max(z,px))
+ let z=Math.min(c.measureText(name).width,210)/2+5;px=Math.min(w-z,r-z,Math.max(z,l+z,px))
  if(taken.some(([tx,ty,tz])=>Math.abs(px-tx)<z+tz&&Math.abs(py-ty)<19))continue
  used.add(name);taken.push([px,py,z]);c.strokeStyle='#fffdf6';c.fillStyle=rank===1?'#902c09':'#153e36';c.strokeText(name,px,py,210);c.fillText(name,px,py,210)
  }
