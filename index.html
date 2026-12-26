@@ -11,6 +11,16 @@
 .fossils ol{padding-left:1.55rem;margin:10px 0}
 .fossils li{padding:0 0 8px 4px}
 .fossils li::marker{font-weight:700;color:#a44525}
+.field{margin-top:19px;border-top:1px solid #dce4dc;padding-top:17px}
+.field ol{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:14px}
+.field li{display:grid;grid-template-columns:30px 1fr;gap:10px}
+.field li span{font:bold 14px/30px system-ui;background:#e2eee4;border-radius:50%;height:30px;color:#12534b;text-align:center}
+.field h4{margin:1px 0 4px;font-size:1.04rem;line-height:1.35}
+.field li div{color:#38564e}.field h4{color:#123f3c}
+.field .watch,.field .wx{padding:13px 15px;border-radius:11px;font-size:.95rem;margin-top:10px}
+.watch{background:#fff0da;color:#66330f}.wx{background:#e3f1f4;color:#153f50}
+.field .wx a{display:inline-block;padding:8px 0 3px;font-weight:600}
+.field small{display:block;margin-top:5px;font-size:.83rem}
 </style></head>
 <body><header><svg viewBox="0 0 500 300" aria-hidden="true">
 <defs><path id="bird" d="M0 0Q26 -2 45 15 Q64 -4 93 -4Q65 3 51 20L43 25Q26 7 0 0" fill="#123f3c"/></defs>
@@ -23,26 +33,26 @@
 <script>
 const f='https://www.fws.gov/sites/default/files/documents/',w='https://www.fws.gov/locations/',g='https://www.google.com/maps/';
 const places=[
-['Bombay Hook','Bombay Hook National Wildlife Refuge Visitor Center DE','9 am–4 pm · volunteer dependent','Follow Wildlife Drive around Raymond and Shearness pools. Scan for snow geese and pintails before walking Bear Swamp Trail and the salt marsh boardwalk, each ¼ mile. Save Finis Pool for the return.',w+'bombay-hook-national-wildlife-refuge',f+'RefugeMap%284%29.pdf'],
-['Chincoteague','Herbert H Bateman Educational and Administrative Center VA','10 am–4 pm · refuge 6 am–6 pm','Watch for ponies along Beach Road at dawn. Walk the 1.6-mile Woodland loop to the pony overlook, then part of Wildlife Loop on foot. Cars enter the loop only after 3 pm. Fit in the lighthouse before the visitor center opens at 10. Leave by 10:30.',w+'chincoteague-national-wildlife-refuge',f+'Chincoteague-trail-map-2020.pdf'],
-['Eastern Shore of Virginia','Eastern Shore of Virginia National Wildlife Refuge Visitor Center VA','10 am–4 pm · Friday–Sunday','Start at the visitor center, follow Butterfly Trail into the woods and climb Winslow Bunker for a view across the marsh. Keep the walk short and turn back by 2:45 pm. In rain, stay at the center.',w+'eastern-shore-of-virginia-national-wildlife-refuge',f+'ESVA-Trail-Map-2018.pdf'],
-['Merchants Millpond','Merchants Millpond State Park Visitor Center NC','8 am–5 pm · park 8 am–6 pm','Ask about conditions at the center. Continue along Millpond Road to the boat ramp area for the 0.3-mile Cypress Point loop. Look for knees rising from the water, wood ducks and woodpeckers. Add the 2-mile Coleman loop if time allows.','https://www.ncparks.gov/state-parks/merchants-millpond-state-park','https://www.ncparks.gov/maps/merchants-millpond-state-park-map/open'],
-['Pungo Lake','Pungo Lake Observation Platform Hyde Park Road NC','No center on site · Columbia center closed Mon–Tue','Look for tundra swans and snow geese from open observation areas. Check posted access to Duck Pen Wildlife Trail off South Lake Road. Stay out of fields and closed roads. Allow time to exit by 30 minutes after sunset. Call 252-796-3004 ext. 225 for roads.',w+'pocosin-lakes-national-wildlife-refuge',f+'pocosin-lakes-nwr-map-pungo.pdf'],
-['JC Raulston Arboretum','4415 Beryl Road Raleigh NC','Garden 9 am–4:30 pm · staffing may vary','Begin at the Wilder Visitor Center. Match the numbers on the garden guide to Asian Valley (6), the Winter Garden (10) and Conifer Garden (15). Check berries and evergreen cover for songbirds.','https://jcra.ncsu.edu/','https://jcra.ncsu.edu/photographs/website_media/760070-visitor-guide.pdf#page=2'],
-['Triangle Rock Club','2330 Salvage Yard Drive Raleigh NC','Salvage Yard · 2:35–5:35 pm session','2330 Salvage Yard Drive, Raleigh. Bring climbing shoes, chalk, harnesses and belay devices. Complete the waivers in advance and leave time for orientation and belay checks. Eat before the drive to Colonial Heights.','https://account.trianglerockclub.com/salvage-yard'],
-['George Washington Birthplace','George Washington Birthplace National Monument Visitor Center VA','9:30 am–4 pm · memorial area 9 am–5 pm','Walk from the visitor center to the Memorial House and historic farm. Pause at Popes Creek for waterbirds. Shorten this stop if traffic slows the drive to Fossil Beach.','https://www.nps.gov/gewa/','https://www.nps.gov/gewa/planyourvisit/maps.htm'],
-['Westmoreland State Park','Westmoreland State Park Visitor Center VA','9 am–4 pm · park dawn to dusk','Follow red blazes on Big Meadow Trail, 0.7 mile each way. Search loose beach gravel for shark teeth from 1:15 to 3:10 pm. Confirm collecting rules, stay clear of cliffs and return by 3:35.','https://www.dcr.virginia.gov/state-parks/westmoreland','https://www.dcr.virginia.gov/state-parks/document/maps/Westmoreland-Avenza-Map.pdf'],
-['Conowingo Fisherman’s Park','Conowingo Fishermans Park Shures Landing Road MD','Park opens one hour before sunrise','Use Shures Landing Road for the riverside parking area. Watch for fishing eagles from the platform, then check the trees along the Heritage Greenway. The dam visitor center is separate, across US 1.','https://birdersguidemddc.org/site/conowingo-dam-fishermans-park/','https://supportconowingodam.com/wp-content/uploads/2026/01/Conowingo_Brochure_FishermanPark_101.pdf'],
-['Kiptopeke State Park','3540 Kiptopeke Dr, Cape Charles, VA 23310','Park office 8 am–4 pm · Big Water Visitor Center closed Sunday','Start at the fishing pier. Spend 25 minutes scanning the concrete ships offshore for cormorants and the water between them for diving ducks. Allow 40 minutes for a short out-and-back on blue-blazed Baywoods Trail toward the south beach boardwalk. Turn around after 20 minutes. Leave 10 minutes for parking and getting back to US 13.','https://www.dcr.virginia.gov/state-parks/kiptopeke','https://www.dcr.virginia.gov/state-parks/document/data/trail-guide-kiptopeke.pdf#page=2']
+['Bombay Hook','Bombay Hook National Wildlife Refuge Visitor Center DE','9 am–4 pm · volunteer dependent','Start at Raymond and Shearness pools. Allow time for the short Bear Swamp and salt marsh walks. Save Finis Pool for the return.',w+'bombay-hook-national-wildlife-refuge',f+'RefugeMap%284%29.pdf'],
+['Chincoteague','Herbert H Bateman Educational and Administrative Center VA','10 am–4 pm · refuge 6 am–6 pm','Scan west from Beach Road at dawn. Walk the 1.6-mile Woodland loop, then sample Wildlife Loop on foot. Visit the lighthouse before the center opens at 10. Leave by 10:30.',w+'chincoteague-national-wildlife-refuge',f+'Chincoteague-trail-map-2020.pdf'],
+['Eastern Shore of Virginia','Eastern Shore of Virginia National Wildlife Refuge Visitor Center VA','10 am–4 pm · Friday–Sunday','Start at the visitor center. Follow Butterfly Trail toward the bunker and turn back by 2:45 pm.',w+'eastern-shore-of-virginia-national-wildlife-refuge',f+'ESVA-Trail-Map-2018.pdf'],
+['Merchants Millpond','Merchants Millpond State Park Visitor Center NC','8 am–5 pm · park 8 am–6 pm','Start by the boat ramp for the 0.3-mile Cypress Point loop. Add the 2-mile Coleman loop if time allows.','https://www.ncparks.gov/state-parks/merchants-millpond-state-park','https://www.ncparks.gov/maps/merchants-millpond-state-park-map/open'],
+['Pungo Lake','Pungo Lake Observation Platform Hyde Park Road NC','No center on site · Columbia center closed Mon–Tue','Use open overlooks only. Check Duck Pen Wildlife Trail access before setting out. Call 252-796-3004 ext. 225 for road updates.',w+'pocosin-lakes-national-wildlife-refuge',f+'pocosin-lakes-nwr-map-pungo.pdf'],
+['JC Raulston Arboretum','4415 Beryl Road Raleigh NC','Garden 9 am–4:30 pm · staffing may vary','Use the garden guide to find Asian Valley (6), Winter Garden (10) and Conifer Garden (15).','https://jcra.ncsu.edu/','https://jcra.ncsu.edu/photographs/website_media/760070-visitor-guide.pdf#page=2'],
+['Triangle Rock Club','2330 Salvage Yard Drive Raleigh NC','Salvage Yard · 2:35–5:35 pm session','2330 Salvage Yard Drive, Raleigh. Bring climbing shoes, harnesses, chalk and belay devices. Eat before driving north.','https://account.trianglerockclub.com/salvage-yard'],
+['George Washington Birthplace','George Washington Birthplace National Monument Visitor Center VA','9:30 am–4 pm · memorial area 9 am–5 pm','Start at the visitor center and walk through the memorial area toward the farm and creek.','https://www.nps.gov/gewa/','https://www.nps.gov/gewa/planyourvisit/maps.htm'],
+['Westmoreland State Park','Westmoreland State Park Visitor Center VA','9 am–4 pm · park dawn to dusk','Allow 0.7 mile each way on Big Meadow Trail. Aim to search the beach from 1:15 to 3:10 pm and return by 3:35.','https://www.dcr.virginia.gov/state-parks/westmoreland','https://www.dcr.virginia.gov/state-parks/document/maps/Westmoreland-Avenza-Map.pdf'],
+['Conowingo Fisherman’s Park','Conowingo Fishermans Park Shures Landing Road MD','Park opens one hour before sunrise','Use Shures Landing Road for riverside parking. Start at the platform, then try the Greenway. The dam visitor center is across US 1.','https://birdersguidemddc.org/site/conowingo-dam-fishermans-park/','https://supportconowingodam.com/wp-content/uploads/2026/01/Conowingo_Brochure_FishermanPark_101.pdf'],
+['Kiptopeke State Park','3540 Kiptopeke Dr, Cape Charles, VA 23310','Park office 8 am–4 pm · Big Water Visitor Center closed Sunday','Allow 25 minutes at the pier, 40 minutes for an out-and-back on Baywoods Trail and 10 minutes for parking. Turn around after 20 minutes on the trail.','https://www.dcr.virginia.gov/state-parks/kiptopeke','https://www.dcr.virginia.gov/state-parks/document/data/trail-guide-kiptopeke.pdf#page=2']
 ];
 const towns=['Bedford, MA','Chincoteague, VA','Suffolk, VA','Plymouth, NC','Colonial Heights, VA','Aberdeen, MD','Bedford, MA']
 const days=[
-['Sat','Snow geese on Delaware Bay','Partly sunny · 47–51°F','Leave early for the longest drive. If traffic builds, go straight to the pools after lunch.',270,[[180,'Drive south from Bedford'],[30,'Breakfast',1],[255,'Drive to Bombay Hook'],[30,'Packed lunch',1],[210,0],[150,'Drive to Chincoteague']]],
-['Sun','Ponies, concrete ships and marshes','Cape Charles · Showers possible in the afternoon','Pack lunch for the drive south. In rain, limit Kiptopeke to the pier viewpoint and head to the Eastern Shore visitor center. Check <a href="https://www.cbbt.com/travel-info/">bridge conditions ↗</a> before crossing.',390,[[15,'Drive to the refuge'],[225,1],[30,'Early lunch in Chincoteague',1],[100,'US 13 south to Kiptopeke'],[75,10],[15,'Drive to Eastern Shore refuge'],[60,2],[90,'Bridge–Tunnel to Suffolk']]],
-['Mon','Cypress and a sunset roost','Mostly sunny · 37–53°F','Plan to hike at the millpond. Paddle only with appropriate cold-water gear and confirmed access. Be at a Pungo overlook by 4:15 pm.',430,[[50,'Drive to the millpond'],[210,3],[30,'Picnic lunch',1],[105,'Drive to the Pungo Unit'],[210,4],[45,'Drive to Plymouth']]],
-['Tue','Dawn flights and climbing','Sunny · 31°F at dawn to 51°F in Raleigh','Return to Pungo for the morning fly-out. Take a packed breakfast and keep the climbing gear handy.',375,[[40,'Drive to Pungo'],[125,4],[30,'Breakfast',1],[150,'Drive to Raleigh'],[45,'Lunch',1],[90,5],[20,'Drive to Salvage Yard'],[180,6],[45,'Dinner',1],[135,'Drive to Colonial Heights']]],
-['Wed','History and fossil hunting','Cloudy · 40–45°F at the beach','Aim for low tide around 2:17 pm at nearby Colonial Beach. Wind and local water levels can shift the best window.',450,[[30,'Breakfast',1],[135,'Drive to the birthplace'],[90,7],[20,'Drive to Westmoreland'],[30,'Picnic lunch',1],[180,8],[120,'Drive toward Maryland'],[45,'Dinner',1],[100,'Continue to Aberdeen']]],
-['Thu','Eagles on the Susquehanna','Cloudy · 28–37°F in the morning','Arrive before the 7:25 am sunrise. Pack gloves, binoculars and spare batteries. Allow for holiday traffic on the way home.',375,[[30,'Breakfast and check-out',1],[25,'Drive to Fisherman’s Park'],[210,9],[120,'Drive north'],[45,'Lunch',1],[180,'Continue toward Massachusetts'],[20,'Rest stop',1],[120,'Drive to Bedford']]]
+['Sat','Snow geese on Delaware Bay','Smyrna · Sun, then clouds · High 50°F','Leave early for the longest drive. If traffic builds, go straight to the pools after lunch.',270,[[180,'Drive south from Bedford'],[30,'Breakfast',1],[255,'Drive to Bombay Hook'],[30,'Packed lunch',1],[210,0],[150,'Drive to Chincoteague']]],
+['Sun','Ponies, concrete ships and marshes','Eastern Shore · Afternoon showers possible · Highs 52–54°F','Pack lunch for the drive south. In rain, limit Kiptopeke to the pier viewpoint and head to the Eastern Shore visitor center. Check <a href="https://www.cbbt.com/travel-info/">bridge conditions ↗</a> before crossing.',390,[[15,'Drive to the refuge'],[225,1],[30,'Early lunch in Chincoteague',1],[100,'US 13 south to Kiptopeke'],[75,10],[15,'Drive to Eastern Shore refuge'],[60,2],[90,'Bridge–Tunnel to Suffolk']]],
+['Mon','Cypress and a sunset roost','Cloudy · Highs 53–55°F','Plan to hike at the millpond. Paddle only with appropriate cold-water gear and confirmed access. Be at a Pungo overlook by 4:15 pm.',430,[[50,'Drive to the millpond'],[210,3],[30,'Picnic lunch',1],[105,'Drive to the Pungo Unit'],[210,4],[45,'Drive to Plymouth']]],
+['Tue','Dawn flights and climbing','Clouds and sun · Highs 51–54°F','Return to Pungo for the morning fly-out. Take a packed breakfast and keep the climbing gear handy.',375,[[40,'Drive to Pungo'],[125,4],[30,'Breakfast',1],[150,'Drive to Raleigh'],[45,'Lunch',1],[90,5],[20,'Drive to Salvage Yard'],[180,6],[45,'Dinner',1],[135,'Drive to Colonial Heights']]],
+['Wed','History and fossil hunting','Mostly sunny · Breezy morning · High 51°F','Aim for low tide around 2:17 pm at nearby Colonial Beach. Wind and local water levels can shift the best window.',450,[[30,'Breakfast',1],[135,'Drive to the birthplace'],[90,7],[20,'Drive to Westmoreland'],[30,'Picnic lunch',1],[180,8],[120,'Drive toward Maryland'],[45,'Dinner',1],[100,'Continue to Aberdeen']]],
+['Thu','Eagles on the Susquehanna','Sunny · Low 29°F · High 44°F','Arrive before the 7:25 am sunrise. Pack gloves, binoculars and spare batteries. Allow for holiday traffic on the way home.',375,[[30,'Breakfast and check-out',1],[25,'Drive to Fisherman’s Park'],[210,9],[120,'Drive north'],[45,'Lunch',1],[180,'Continue toward Massachusetts'],[20,'Rest stop',1],[120,'Drive to Bedford']]]
 ]
 const charts=[
 ['M124 136Q87 69 159 90L240 126L207 153L161 132Z M254 163Q328 148 307 204L260 194Z M139 25Q199 -3 193 70L138 62Z M0 101L86 109L95 143L48 122L0 129Z','M0 185L201 182L247 179Q250 234 310 212Q345 195 282 147Q275 117 158 85L193 62Q215 -4 139 15L111 56L158 85L95 72L92 136M246 179L282 147','M161 84L172 65L185 76Z M309 211l17 15l13 -9','200,182,Visitor center,-12,27|171,70,Bear Swamp Trail,13,-19|278,150,Shearness,12,-8|290,190,Raymond,8,16|92,133,Finis Pool,-69,22|326,226,Boardwalk,-90,10'],
@@ -145,9 +155,265 @@ const fossilTips=`<section class="fossils" aria-label="Fossil Beach tips">
 </ol>
 <div class="note">The park allows small sifters. Leave digging tools at home and stay clear of the cliffs.</div>
 </section>`
+const guides=[
+ {
+  "highlights": [
+   [
+    "Raymond Pool",
+    "Look for the long, pointed tails of male northern pintails among the resting ducks."
+   ],
+   [
+    "Shearness Pool",
+    "A wide stretch of open water makes this a good place to watch flocks turn together before landing."
+   ],
+   [
+    "Salt marsh boardwalk",
+    "Look down into the tidal channels for feeding herons, then compare the marsh with the freshwater pools."
+   ]
+  ],
+  "caution": "Wildlife Drive has reopened after storm damage. Slow down near repairs and obey temporary barriers.",
+  "town": "Smyrna, DE",
+  "range": "32–50°F",
+  "weather": "Sun gives way to clouds. Visit the pools first while there’s still good light for spotting birds.",
+  "lat": 39.26,
+  "lon": -75.47
+ },
+ {
+  "highlights": [
+   [
+    "Pony overlook",
+    "Woodland Trail opens onto grazing habitat. Scan the grass for a flick of a tail or a pale patch of coat."
+   ],
+   [
+    "Wildlife Loop",
+    "Look for ducks in open water and egrets stalking the shallows. The different feeding styles are easy to compare."
+   ],
+   [
+    "Assateague Lighthouse",
+    "The striped tower rises above maritime forest. Look for the change from open marsh to wooded dunes on the approach."
+   ]
+  ],
+  "caution": "The loop opens to cars at 3 pm, after our visit. Walk the morning stretch and give ponies plenty of space.",
+  "town": "Chincoteague, VA",
+  "range": "42–54°F",
+  "weather": "Some morning sun, then thicker clouds. A late shower is possible, with heavier rain overnight. Prioritize the pony overlook early.",
+  "lat": 37.91,
+  "lon": -75.35
+ },
+ {
+  "highlights": [
+   [
+    "Butterfly Trail",
+    "This short wooded link from the visitor center lets you look for small birds sheltered from the bay breeze."
+   ],
+   [
+    "Winslow Bunker",
+    "A former coastal defense position doubles as an elevated lookout. From the top, trace the peninsula’s edge."
+   ],
+   [
+    "Salt marsh overlook",
+    "Follow the channels with binoculars. Wading birds can disappear against the grass until they move."
+   ]
+  ],
+  "caution": "The bunker lookout requires stairs. Skip the climb if wet and stay on marked public trails.",
+  "town": "Cape Charles, VA",
+  "range": "42–52°F",
+  "weather": "Cloudy with possible afternoon rain. Use the visitor center if showers build and check bridge conditions before leaving.",
+  "lat": 37.13,
+  "lon": -75.96
+ },
+ {
+  "highlights": [
+   [
+    "Cypress Point Trail",
+    "The short loop brings the flooded forest into view. Look for woody cypress knees poking through the water."
+   ],
+   [
+    "Millpond reflections",
+    "On still water, the flared trunks of bald cypress and tupelo form almost symmetrical reflections."
+   ],
+   [
+    "Coleman Trail",
+    "The longer woodland walk gives you a chance to hear woodpeckers and compare upland forest with the pond edge."
+   ]
+  ],
+  "caution": "Watch for slick roots after rain. The family campground is closed for construction. Check trail conditions at the office.",
+  "town": "Gatesville, NC",
+  "range": "28–53°F",
+  "weather": "Cloudy. Dress in layers for the morning walk. Soft light should bring out details in the bark and reflections.",
+  "lat": 36.44,
+  "lon": -76.7
+ },
+ {
+  "highlights": [
+   [
+    "Pungo Lake overlook",
+    "Tundra swans stand out by their long necks. Listen for their calls before searching the far shoreline."
+   ],
+   [
+    "Snow goose flights",
+    "Watch for black wingtips as white flocks wheel over the lake. Compare the evening arrivals with the dawn departure."
+   ],
+   [
+    "Field edges",
+    "From an open roadside pullout, scan the line between cropland and woods for deer or a distant black bear."
+   ]
+  ],
+  "caution": "Some roads close to vehicles November through February. Dirt roads can turn slippery after rain. Never drive around gates or enter fields.",
+  "town": "Plymouth, NC",
+  "range": "29–55°F",
+  "weather": "Cloudy for the evening visit. Bring a windproof layer for the exposed overlook and leave time to get out before dark.",
+  "lat": 35.73,
+  "lon": -76.51
+ },
+ {
+  "highlights": [
+   [
+    "Winter Garden",
+    "Look for bright stems, patterned bark and winter flowers. These details are easier to see after leaves fall."
+   ],
+   [
+    "Asian Valley",
+    "Compare the shapes of broadleaf evergreens and search the sheltered understory for movement."
+   ],
+   [
+    "Conifer Garden",
+    "Find three shades of green or blue. Needles, scales and branching patterns help tell the trees apart."
+   ]
+  ],
+  "caution": "The grounds and staffed buildings have different holiday schedules. Save the garden map before arriving and stay on paths.",
+  "town": "Raleigh, NC",
+  "range": "31–51°F",
+  "weather": "Clouds and sunny breaks. Keep a layer handy for shaded paths and check damp paving before stepping onto it.",
+  "lat": 35.79,
+  "lon": -78.7
+ },
+ {
+  "highlights": [
+   [
+    "Bouldering area",
+    "Try one short problem together. Compare how a taller climber and a shorter climber use the same footholds."
+   ],
+   [
+    "Rope walls",
+    "Longer routes reward steady pacing. Pick a climb where everyone can practice finding a rest position."
+   ],
+   [
+    "Climber training area",
+    "Look at how the dedicated training space differs from the route walls. Ask staff which equipment is suitable for each age."
+   ]
+  ],
+  "caution": "A parent or guardian must complete waivers for minors. Allow time for orientation and required belay checks. Keep landing zones clear.",
+  "town": "Raleigh, NC",
+  "range": "31–51°F",
+  "weather": "Mixed sun and clouds outside. This indoor session works in any weather. Keep warm layers for the evening drive.",
+  "lat": 35.81,
+  "lon": -78.62
+ },
+ {
+  "highlights": [
+   [
+    "Memorial House",
+    "The building commemorates Washington’s birth in 1732. Compare its design with the evidence for the original home."
+   ],
+   [
+    "Historic farm",
+    "Look for tools and buildings that reveal the work of enslaved people who sustained the plantation."
+   ],
+   [
+    "Popes Creek",
+    "The creek once connected this farm to river trade. Today its sheltered banks are worth scanning for winter waterbirds."
+   ]
+  ],
+  "caution": "Ask at the visitor center about interior access. Keep the return walk short enough to leave for Fossil Beach by 11:45 am.",
+  "town": "Colonial Beach, VA",
+  "range": "28–51°F",
+  "weather": "Mostly sunny with a steady morning breeze. Bring a windproof layer for Popes Creek and use the visitor center to warm up.",
+  "lat": 38.19,
+  "lon": -76.93
+ },
+ {
+  "highlights": [
+   [
+    "Big Meadow Trail",
+    "Follow red blazes through the woods and watch for the first open view of the Potomac on the descent."
+   ],
+   [
+    "Fossil Beach",
+    "Search patches of broken shells for glossy triangular teeth. A broad root can distinguish a tooth from a dark shell fragment."
+   ],
+   [
+    "Horsehead Cliffs",
+    "From a safe distance, look at the layers of sediment that preserve traces of the ancient sea."
+   ]
+  ],
+  "caution": "Stay well away from the cliffs. Small sifters are allowed, digging tools are prohibited. Turn back if rising water narrows the beach.",
+  "town": "Colonial Beach, VA",
+  "range": "28–51°F",
+  "weather": "Mostly sunny after a breezy morning. Wind can shift water levels. Check beach access and pack insulated waterproof gloves.",
+  "lat": 38.16,
+  "lon": -76.87
+ },
+ {
+  "highlights": [
+   [
+    "Fishing eagles",
+    "Watch where turbulent water below the dam meets smoother current. An eagle may drop quickly toward a fish."
+   ],
+   [
+    "Young bald eagles",
+    "Look for mottled brown and white wings. Young birds lack the adult’s distinctive white head and tail."
+   ],
+   [
+    "Heritage Greenway",
+    "Scan the tall riverside trees for perched eagles. A quiet walk offers a different view from the busy platform."
+   ]
+  ],
+  "caution": "Stay behind barriers and follow dam warnings. Keep children and tripods away from the river edge and clear of walkways.",
+  "town": "Darlington, MD",
+  "range": "29–44°F",
+  "weather": "Sunny with a below-freezing low. Check for frost at sunrise and wear gloves you can operate a camera in.",
+  "lat": 39.66,
+  "lon": -76.17
+ },
+ {
+  "highlights": [
+   [
+    "Concrete ships",
+    "The old breakwater once sheltered a ferry landing. Its exposed edges now offer perches for cormorants."
+   ],
+   [
+    "Fishing pier",
+    "Look between the ships and shore for diving ducks. Try following one until it resurfaces."
+   ],
+   [
+    "Baywoods Trail",
+    "Walk through hardwood forest toward the boardwalk for a close look at how the woods give way to dunes."
+   ]
+  ],
+  "caution": "Big Water Visitor Center is closed Sunday. Start at the pier and keep clear of fishing lines and slippery edges.",
+  "town": "Cape Charles, VA",
+  "range": "42–52°F",
+  "weather": "Cloudy with a chance of afternoon rain. Bring a shell. If showers arrive early, shorten the walk and continue to the refuge.",
+  "lat": 37.17,
+  "lon": -75.98
+ }
+]
+function fieldGuide(i,n){
+ const {highlights,caution,town,range,weather,lat,lon}=guides[i]
+ const dawn=i===4&&n===4
+ const forecast=dawn?'Clouds and sun. The daily low is below freezing. Check for frost at dawn and keep gloves handy while waiting for the fly-out.':weather
+ return `<section class="field" aria-label="Highlights and conditions">
+ <div class="cap">Three highlights</div>
+ <ol>${highlights.map(([title,why],j)=>`<li><span aria-hidden="true">0${j+1}</span><div><h4>${title}</h4>${why}</div></li>`).join('')}</ol>
+ <div class="watch"><h4>What to watch for</h4>${caution}</div>
+ <div class="wx"><h4>Weather · Dec ${25+n}${i===4?(dawn?' · Dawn':' · Dusk'):''}</h4>
+ <b>${town} · ${dawn?'29–54°F':range}</b><small>Daily low to high · Forecast checked Dec 26</small>
+ <p>${forecast}</p><a href="https://forecast.weather.gov/MapClick.php?lat=${lat}&amp;lon=${lon}">Latest local forecast ↗</a></div></section>`
+}
 function card(i,n){
 let [name,loc,hours,notes,site,pdf]=places[i]
-return `<article id="spot${i}">${gallery(i,n)}<div class="pad"><div class="cap">Stop ${String(i===10?3:i<2?i+1:i+2).padStart(2,'0')} · ${i===6?'Indoor climbing':'Trail map below'}</div><h3>${name}</h3><div class="meta">${hours}</div><p>${notes}</p>
+return `<article id="spot${i}">${gallery(i,n)}<div class="pad"><div class="cap">Stop ${String(i===10?3:i<2?i+1:i+2).padStart(2,'0')} · ${i===6?'Indoor climbing':'Trail map below'}</div><h3>${name}</h3><div class="meta">${hours}</div><p>${notes}</p>${fieldGuide(i,n)}
 <div class="links"><a class="btn" href="${url(loc)}">Directions ↗</a>${pdf?'<a href="'+pdf+'">Full map ↗</a>':''}<a href="${site}">Site info ↗</a></div>
 <details ${i===6?"open":""}><summary style="cursor:pointer;padding:13px 0 0">Explore street map</summary><iframe title="${name} area" loading="lazy" data-map="https://maps.google.com/maps?q=${encodeURIComponent(loc)}&amp;z=${i===4?13:16}&amp;output=embed" style="width:100%;height:340px;border:0;margin-top:10px" allowfullscreen></iframe></details>${i===8?fossilTips:''}</div>${i===6?"":picture(i)}</article>`
 }
@@ -161,7 +427,7 @@ body=`<div class="grid overview"><div>${picture()}<p class="meta">Route sketch �
 }else{
 let d=days[n-1],time=d[4],spots=ids(d),route=g+'dir/?api=1&travelmode=driving&origin='+encodeURIComponent(towns[n-1])+'&destination='+encodeURIComponent(towns[n])+'&waypoints='+encodeURIComponent(spots.map(i=>places[i][1]).join('|'))
 let rows=d[5].map(e=>{let [m,s]=e,v=Number.isInteger(s),row=`<div class="event ${v?'visit':''}"><time>${clock(time)}</time>${v?'<a href="#spot'+s+'" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">'+places[s][0]+' ↓</a>':'<div>'+s+'</div>'}<span>${duration(m)}</span></div>`;time+=m;return row}).join('')
-body=`<div class="grid"><aside><div class="cap">${d[0]} · Dec ${25+n} &nbsp; / &nbsp; Drive ${sum(d)}</div><h2>${d[1]}</h2><b>${towns[n-1]} → ${towns[n]}</b><div class="meta">${d[2]} · Dec ${n===2?26:23} forecast</div><a class="btn" href="${route}">Drive day ${n} in Google Maps ↗</a><div class="note">${d[3]}</div>${rows}<div class="event"><time>${clock(time)}</time><b>${n===6?'Return to ':'Stay in '}${towns[n]}</b></div><p class="meta">Tap a stop to see its map. Orange dashes highlight walks. These diagrams simplify paths and distances. Follow official maps and posted signs for navigation.</p></aside><div>${spots.map(i=>card(i,n)).join('')}<div class="end"><a href="${dayLink(n-1)}">← ${n===1?'Map':'Day '+(n-1)}</a><a class="btn" href="${dayLink(n%6+1===1?0:n+1)}">${n===6?'Trip map':'Day '+(n+1)} →</a></div></div></div>`
+body=`<div class="grid"><aside><div class="cap">${d[0]} · Dec ${25+n} &nbsp; / &nbsp; Drive ${sum(d)}</div><h2>${d[1]}</h2><b>${towns[n-1]} → ${towns[n]}</b><div class="meta">${d[2]} · Forecast checked Dec 26</div><a class="btn" href="${route}">Drive day ${n} in Google Maps ↗</a><div class="note">${d[3]}</div>${rows}<div class="event"><time>${clock(time)}</time><b>${n===6?'Return to ':'Stay in '}${towns[n]}</b></div><p class="meta">Tap a stop to see its map. Orange dashes highlight walks. These diagrams simplify paths and distances. Follow official maps and posted signs for navigation.</p></aside><div>${spots.map(i=>card(i,n)).join('')}<div class="end"><a href="${dayLink(n-1)}">← ${n===1?'Map':'Day '+(n-1)}</a><a class="btn" href="${dayLink(n%6+1===1?0:n+1)}">${n===6?'Trip map':'Day '+(n+1)} →</a></div></div></div>`
 }
 document.getElementById('page').innerHTML=body+'<footer>Photos via Wikimedia Commons. Select a photo for the full frame and credits. Previews are cropped and seasons vary. All times Eastern · Driving estimates exclude traffic and wildlife drives. Check conditions before leaving. <a href="https://www.weather.gov/">Forecasts ↗</a> · <a href="https://perigeetides.com/tides/virginia/colonial-beach-va-8635150/2026">Tides ↗</a></footer>'
 document.querySelectorAll('[data-gear]').forEach(input=>{
