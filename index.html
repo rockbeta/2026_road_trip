@@ -494,7 +494,7 @@ function status(){
  order.forEach(i=>{document.querySelectorAll('[data-state="'+i+'"]').forEach(el=>el.textContent=state[i])})
  $('retryMaps').disabled=busy
  $('retryMaps').textContent=busy?'Saving maps…':saved===11?'Verify saved maps':'Save missing maps'
- if(dlg.open){$('again').hidden=!!maps[current]||state[current]==='Loading…';$('mapInfo').textContent=state[current]+(maps[current]?' · '+maps[current].date+' · Drag or pinch to explore.':' · Connect to save this map. The route sketch is only a diagram.')}
+ if(dlg.open){$('again').hidden=!!maps[current]||state[current]==='Loading…';$('mapInfo').textContent=state[current]+(maps[current]?' · '+maps[current].date+(maps[current].legacy?' · Earlier map. Some tracks appear as paths.':'')+' · Drag or pinch to explore.':' · Connect to save this map. The route sketch is only a diagram.')}
 }
 window.updateTrailLabels=status
 function query(i){
@@ -531,7 +531,10 @@ async function save(i,pass){
  if(!m){
  const service=pass===1?'overpass-api.de':'overpass.private.coffee'
  const lite=query(i).replace(/relation\[natural=water\][^;]+;/,'')
- const request=pass===0?query(i):pass===1?lite:lite.replace(/way\[natural[^;]*;way\[waterway\];/,'')
+ const b=boxes[i].join(',')
+ const basic='[out:json][timeout:18];way["highway"]('+b+');out geom;'
+ const small='[out:json][timeout:21];(way["highway"]('+b+');way["natural"="water"]('+b+');node["tourism"]('+b+');node["amenity"="parking"]('+b+'););out geom;'
+ const request=pass===2?basic:pass===1?lite:i===8?small:query(i)
  const resp=await fetch('https://'+service+'/api/interpreter?data='+encodeURIComponent(request),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(24000)})
  if(!resp.ok)throw Error(resp.status)
  m=parse(await resp.json(),i);m.basic=pass===2;maps[i]=m
@@ -570,7 +573,18 @@ async function boot(){
  $('inventory').innerHTML=order.map(i=>'<button data-atlas="'+i+'">'+places[i][0]+'<span data-state="'+i+'"></span></button>').join('')
  $('atlasPlace').innerHTML=order.map(i=>'<option value="'+i+'">'+places[i][0]+'</option>').join('')
  shell()
- try{storage=await caches.open(db);await Promise.all(order.map(async i=>{let r=await storage.match(key(i));if(r){maps[i]=await r.json();durable[i]=true;describe(i)}}))}catch{}
+ try{storage=await caches.open(db);await Promise.all(order.map(async i=>{let r=await storage.match(key(i))
+ if(!r&&await caches.has('flyway-trails-1')){
+  let old=await (await caches.open('flyway-trails-1')).match(key(i))
+  if(old){
+   let legacy=await old.json()
+   for(let p of legacy.paths)if(p[0]==='path'&&/road|drive/i.test(p[1]))p[0]='track'
+   legacy.legacy=true
+   await storage.put(key(i),new Response(JSON.stringify(legacy)))
+   r=await storage.match(key(i))
+  }
+ }
+ if(r){maps[i]=await r.json();durable[i]=true;describe(i)}}))}catch{}
  if(dlg.open)draw()
  let d=days[Number(location.hash.slice(4))-1]
  run([...new Set([...(d?ids(d):[]),...order])])
